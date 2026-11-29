@@ -90,7 +90,7 @@ class MicTapService : AccessibilityService() {
         val allWindows = windows
         if (attempts == 1) {
             log("Searching ${allWindows.size} accessibility windows: " +
-                allWindows.joinToString { "type=${it.type}, title=${it.title}" })
+                allWindows.joinToString { "type=${it.type}" })
         }
 
         val candidates = allWindows.asSequence().flatMap { window ->
@@ -176,7 +176,7 @@ class MicTapService : AccessibilityService() {
             "assistant microphone" in label || "assistant mic" in label -> 100
             "microphone" in label || "מיקרופון" in label -> 80
             "voice input" in label || "start listening" in label || "התחל להאזין" in label -> 70
-            label == "mic" || label.contains(" mic ") -> 60
+            "mic" in label.split(Regex("[^a-z0-9א-ת]+")) -> 60
             else -> 0
         }
         if (labelScore == 0) return 0
